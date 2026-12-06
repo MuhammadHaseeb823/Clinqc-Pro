@@ -4443,7 +4443,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
         <div style="color:var(--text2);font-size:0.8rem;">Track disk-diffusion zone diameters of reference strains (for example E. coli ATCC 25922) against their acceptable ranges, as in the daily or weekly QC that supports antimicrobial susceptibility testing.</div>
       </div>
       <div style="background:var(--surface);border:1px solid rgba(245,158,11,0.3);border-left:4px solid var(--amber);border-radius:10px;padding:0.65rem 1rem;margin-bottom:0.85rem;font-size:0.72rem;color:var(--text2);line-height:1.55;">
-        <strong style="color:var(--amber);">Teaching defaults.</strong> The ranges below are editable starting values for training. Always replace them with the ranges in your current CLSI M100 or EUCAST QC tables, for your disk content and medium. Results stay in this browser only.
+        <strong style="color:var(--amber);">Starting values from EUCAST.</strong> The ranges below are the disk-diffusion QC ranges (Mueller-Hinton agar) in the <a href="https://www.eucast.org/fileadmin/src/media/PDFs/EUCAST_files/QC/v_15.0_EUCAST_QC_tables_routine_and_extended_QC.pdf" target="_blank" rel="noopener" style="color:var(--sky);">EUCAST QC tables v 15.0</a>, entered here by hand. EUCAST updates these tables each year, and CLSI M100 uses different ranges and strains for some disks (for example S. aureus ATCC 25923). Check them against the table you follow and edit them if needed. Results stay in this browser only.
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;" class="astqc-grid">
         <div class="card">
@@ -25956,10 +25956,11 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ===== AST Quality Control module (v6.1.0) ===== */
+window.addEventListener('load',function(){ if(location.hash==='#astqc'){ setTimeout(function(){ try{ nav('astqc'); }catch(e){} },1200); } });
 var ASTQC_REF = {
-  'E. coli ATCC 25922': { 'Ampicillin 10 µg':[16,22], 'Ceftriaxone 30 µg':[29,35], 'Ciprofloxacin 5 µg':[29,38], 'Gentamicin 10 µg':[19,26], 'Meropenem 10 µg':[28,35], 'Trimethoprim-sulfamethoxazole 25 µg':[23,29] },
-  'S. aureus ATCC 25923': { 'Cefoxitin 30 µg':[23,29], 'Ciprofloxacin 5 µg':[22,30], 'Gentamicin 10 µg':[19,27], 'Erythromycin 15 µg':[22,30], 'Clindamycin 2 µg':[24,30], 'Trimethoprim-sulfamethoxazole 25 µg':[24,32] },
-  'P. aeruginosa ATCC 27853': { 'Ceftazidime 30 µg':[22,29], 'Meropenem 10 µg':[27,33], 'Ciprofloxacin 5 µg':[25,33], 'Gentamicin 10 µg':[16,21] }
+  'E. coli ATCC 25922': { 'Ampicillin 10 µg':[15,22], 'Ceftriaxone 30 µg':[29,35], 'Ciprofloxacin 5 µg':[29,37], 'Gentamicin 10 µg':[19,26], 'Meropenem 10 µg':[28,35], 'Trimethoprim-sulfamethoxazole 1.25-23.75 µg':[23,29] },
+  'S. aureus ATCC 29213': { 'Cefoxitin 30 µg':[24,30], 'Ciprofloxacin 5 µg':[21,27], 'Gentamicin 10 µg':[19,25], 'Erythromycin 15 µg':[23,29], 'Clindamycin 2 µg':[23,29], 'Trimethoprim-sulfamethoxazole 1.25-23.75 µg':[26,32] },
+  'P. aeruginosa ATCC 27853': { 'Ceftazidime 10 µg':[21,27], 'Meropenem 10 µg':[27,33], 'Ciprofloxacin 5 µg':[25,33], 'Gentamicin 10 µg':[17,23] }
 };
 var ASTQC_KEY = 'clinqc_astqc_v1';
 function astqcLoad(){ try{ var o=JSON.parse(localStorage.getItem(ASTQC_KEY)||'null'); if(o&&o.results&&o.ranges) return o; }catch(e){} return {results:[],ranges:{}}; }
