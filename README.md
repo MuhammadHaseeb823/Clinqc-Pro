@@ -13,6 +13,8 @@ ClinQC Pro is a browser-based Clinical Biochemistry Internal Quality Control (IQ
 - QC statistics
 - Multi-analyte laboratory simulation
 - Performance monitoring tools
+- AST quality control of reference strains (zone ranges, chart, out-of-range and drift checks), added in v6.1.0
+- Links to the companion apps AMR-LEARN and AMR-WATCH (https://github.com/MuhammadHaseeb823/AMR-LEARN-WATCH)
 - Progressive Web App (PWA) installation
 
 ## Important Notice

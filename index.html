@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/Clinqc-Pro/manifest.json">
 <meta name="theme-color" content="#2563eb">
-<title>ClinQC Pro · Clinical Biochemistry IQC System v6.0.0</title>
+<title>ClinQC Pro · Clinical Biochemistry IQC System v6.1.0</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
@@ -2993,6 +2993,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
     <div class="sidebar-group">
       <div class="sidebar-group-label">Validate</div>
       <button class="sidebar-link" id="sb-eqas" onclick="nav('eqas')" title="EQAS / PT" aria-label="EQAS / PT"><span class="sidebar-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span><span class="sidebar-link-label">EQAS / PT</span></button>
+      <button class="sidebar-link" id="sb-astqc" onclick="nav('astqc')" title="AST QC" aria-label="AST QC"><span class="sidebar-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><span class="sidebar-link-label">AST QC</span></button>
       <button class="sidebar-link" id="sb-methodcomp" onclick="nav('methodcomp')" title="Method Comparison" aria-label="Method Comparison"><span class="sidebar-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V9a3 3 0 013-3h6"/><path d="M18 9v6a3 3 0 01-3 3H9"/></svg></span><span class="sidebar-link-label">Method Comparison</span></button>
       <button class="sidebar-link" id="sb-benchmark" onclick="nav('benchmark')" title="Benchmarking" aria-label="Benchmarking"><span class="sidebar-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><circle cx="12" cy="17" r="5"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/></svg></span><span class="sidebar-link-label">Benchmarking</span></button>
       <button class="sidebar-link" id="sb-interlabcomp" onclick="nav('interlabcomp')" title="Inter-Lab Compare" aria-label="Inter-Lab Compare"><span class="sidebar-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></span><span class="sidebar-link-label">Inter-Lab Compare</span></button>
@@ -3020,10 +3021,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
     </div>
 
   </div>
-  <div class="sidebar-footer" id="sidebar-footer" title="ClinQC Pro v6.0.0 — Build Oct 2026 — Developed by Muhammad Haseeb Tariq">
+  <div class="sidebar-footer" id="sidebar-footer" title="ClinQC Pro v6.1.0 — Build Dec 2026 — Developed by Muhammad Haseeb Tariq">
     <div class="sidebar-footer-full" style="display:flex;flex-direction:column;line-height:1.3;overflow:hidden;">
-      <span style="font-size:0.66rem;font-weight:700;color:var(--text2);white-space:nowrap;">ClinQC Pro <span id="app-version-tag" style="font-weight:500;color:var(--text3);">v6.0.0</span></span>
-      <span style="font-size:0.6rem;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Build Oct 2026 · M. H. Tariq</span>
+      <span style="font-size:0.66rem;font-weight:700;color:var(--text2);white-space:nowrap;">ClinQC Pro <span id="app-version-tag" style="font-weight:500;color:var(--text3);">v6.1.0</span></span>
+      <span style="font-size:0.6rem;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Build Dec 2026 · M. H. Tariq</span>
     </div>
     <span class="sidebar-footer-compact">v1</span>
   </div>
@@ -3042,9 +3043,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   <!-- Research Mode audit banner — hidden by default, shown when research mode active -->
   <div id="rm-audit-banner">
     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;"><path d="M9 2v6.5L4 17a2 2 0 001.7 3h12.6a2 2 0 001.7-3l-5-8.5V2"/><path d="M9 2h6"/></svg> RESEARCH MODE ACTIVE — Equations, 95% CIs, audit trail, and illustrative validation figures visible &nbsp;|&nbsp;
-    ClinQC Pro v6.0.0 &nbsp;|&nbsp; ISO 15189:2022 · CLSI C24-Ed4 · EWMA λ=0.20 · CUSUM k=0.5σ h=5σ &nbsp;|&nbsp;
+    ClinQC Pro v6.1.0 &nbsp;|&nbsp; ISO 15189:2022 · CLSI C24-Ed4 · EWMA λ=0.20 · CUSUM k=0.5σ h=5σ &nbsp;|&nbsp;
     <a href="javascript:nav('validation')" style="color:var(--emerald);text-decoration:underline;">View Validation Metrics</a> &nbsp;|&nbsp;
-    <a href="javascript:nav('methods')" style="color:var(--sky);text-decoration:underline;">View Methods &amp; Equations</a>
+    <a href="javascript:nav('methods')" style="color:var(--sky);text-decoration:underline;">View Methods &amp; Equations</a> &nbsp;|&nbsp;
+    <a href="javascript:nav('astqc')" style="color:var(--rose);text-decoration:underline;">AST QC</a> &nbsp;|&nbsp;
+    <a href="https://muhammadhaseeb823.github.io/AMR-LEARN-WATCH/software/apps/AMR-LEARN-0.21.0.html" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:underline;">AMR-LEARN</a> &nbsp;|&nbsp;
+    <a href="https://muhammadhaseeb823.github.io/AMR-LEARN-WATCH/software/apps/AMR-WATCH-0.23.0.html" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:underline;">AMR-WATCH</a>
   </div>
 
   <!-- topbar -->
@@ -4432,6 +4436,60 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
       </div>
     </div>
     <!-- ══════════ EQAS / PT ══════════ -->
+    <div class="view" id="view-astqc">
+      <div style="margin-bottom:1rem;">
+        <div class="page-breadcrumb" style="--bc-col:var(--rose);"><span class="bc-cat">Validate</span><span class="bc-sep">›</span><span>AST Quality Control</span></div>
+        <div style="font-family:var(--syne);font-size:1.2rem;font-weight:800;margin-bottom:0.2rem;">AST Quality Control (reference strains)</div>
+        <div style="color:var(--text2);font-size:0.8rem;">Track disk-diffusion zone diameters of reference strains (for example E. coli ATCC 25922) against their acceptable ranges, as in the daily or weekly QC that supports antimicrobial susceptibility testing.</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid rgba(245,158,11,0.3);border-left:4px solid var(--amber);border-radius:10px;padding:0.65rem 1rem;margin-bottom:0.85rem;font-size:0.72rem;color:var(--text2);line-height:1.55;">
+        <strong style="color:var(--amber);">Teaching defaults.</strong> The ranges below are editable starting values for training. Always replace them with the ranges in your current CLSI M100 or EUCAST QC tables, for your disk content and medium. Results stay in this browser only.
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;" class="astqc-grid">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:0.75rem;">Add a QC result</div>
+          <div class="form-row cols2">
+            <div><label for="astqc-strain">Reference strain</label><select class="inp" id="astqc-strain" onchange="astqcFillDrugs()"></select></div>
+            <div><label for="astqc-drug">Antibiotic disk</label><select class="inp" id="astqc-drug" onchange="astqcFillRange()"></select></div>
+          </div>
+          <div class="form-row cols2">
+            <div><label for="astqc-min">Acceptable range, lowest (mm)</label><input type="number" class="inp" id="astqc-min" step="1" onchange="astqcSaveRange()"></div>
+            <div><label for="astqc-max">Acceptable range, highest (mm)</label><input type="number" class="inp" id="astqc-max" step="1" onchange="astqcSaveRange()"></div>
+          </div>
+          <div class="form-row cols2">
+            <div><label for="astqc-zone">Measured zone (mm)</label><input type="number" class="inp" id="astqc-zone" step="1" min="0" placeholder="e.g. 27"></div>
+            <div><label for="astqc-date">Date</label><input type="date" class="inp" id="astqc-date"></div>
+          </div>
+          <div class="form-row"><div><label for="astqc-note">Note (lot, operator, optional)</label><input type="text" class="inp" id="astqc-note" placeholder="e.g. MHA lot 123"></div></div>
+          <button class="btn btn-em" style="width:100%;margin-top:0.5rem;" onclick="astqcAdd()">Add result</button>
+          <div id="astqc-msg" role="status" style="font-size:0.72rem;margin-top:0.5rem;color:var(--text2);"></div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:0.75rem;">Status</div>
+          <div id="astqc-status" style="font-size:0.8rem;line-height:1.6;color:var(--text2);">No results yet.</div>
+          <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="astqcExport()">Export CSV</button>
+            <button class="btn btn-ghost btn-sm" onclick="astqcClear()">Clear this strain and disk</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title" style="margin-bottom:0.5rem;">Zone diameter chart (last 30 results)</div>
+        <div id="astqc-chart" role="img" aria-label="Chart of measured zone diameters against the acceptable range"></div>
+        <div style="font-size:0.68rem;color:var(--text3);margin-top:0.4rem;">Shaded band: acceptable range. Dashed line: range midpoint. Red points are outside the range.</div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title" style="margin-bottom:0.5rem;">How the checks work</div>
+        <ul style="font-size:0.75rem;color:var(--text2);line-height:1.6;margin-left:1.1rem;">
+          <li><strong>Out of range:</strong> any zone below the lowest or above the highest value needs investigation before patient results are reported.</li>
+          <li><strong>Frequency check:</strong> over the last 30 results, more than 3 out of range (or more than 1 in the last 20) suggests corrective action, as in the CLSI M02 daily-testing plan.</li>
+          <li><strong>Drift:</strong> 7 results in a row on the same side of the range midpoint suggests a shift (for example disk potency, medium depth or inoculum).</li>
+          <li>Reference strains are for QC, not for patients. They check the whole test system, not any one patient result.</li>
+        </ul>
+        <div style="font-size:0.72rem;margin-top:0.6rem;color:var(--text2);">Related apps: <a href="https://muhammadhaseeb823.github.io/AMR-LEARN-WATCH/software/apps/AMR-LEARN-0.21.0.html" target="_blank" rel="noopener" style="color:var(--sky);">AMR-LEARN</a> teaches how disk results become S, I or R; <a href="https://muhammadhaseeb823.github.io/AMR-LEARN-WATCH/software/apps/AMR-WATCH-0.23.0.html" target="_blank" rel="noopener" style="color:var(--sky);">AMR-WATCH</a> shows surveillance. Both depend on in-control susceptibility testing.</div>
+      </div>
+    </div>
+
     <div class="view" id="view-eqas">
       <div style="margin-bottom:1rem;">
         <div class="page-breadcrumb" style="--bc-col:var(--rose);"><span class="bc-cat">Validate</span><span class="bc-sep">›</span><span>EQAS / Proficiency Testing</span></div>
@@ -4750,7 +4808,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
         <div>
           <div class="page-breadcrumb" style="--bc-col:#6366f1;"><span class="bc-cat">Resources</span><span class="bc-sep">›</span><span>Evidence Base &amp; References</span></div>
           <div class="view-header-title">Evidence Base &amp; References</div>
-          <div style="color:var(--text2);font-size:0.8rem;">Peer-reviewed citations, standards and guidelines underpinning ClinQC Pro v6.0.0</div>
+          <div style="color:var(--text2);font-size:0.8rem;">Peer-reviewed citations, standards and guidelines underpinning ClinQC Pro v6.1.0</div>
         </div>
       </div>
       <button class="btn btn-ghost btn-sm" onclick="jumpToHelpSection('hs-references');" style="margin-bottom:0.6rem;" title="How to use this page — full guide in the User Guide"><span style="font-weight:800;color:var(--sky);">?</span> How to use this page</button>
@@ -5204,7 +5262,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
       <div class="card" style="margin-top:1rem;text-align:center;padding:1rem;">
         <div style="font-family:var(--syne);font-weight:800;font-size:0.95rem;color:var(--text);">ClinQC Pro</div>
         <div style="font-size:0.72rem;color:var(--text2);margin-top:0.15rem;">Clinical Biochemistry IQC System</div>
-        <div style="font-size:0.68rem;color:var(--text3);margin-top:0.5rem;">ClinQC Pro v6.0.0 · Build Oct 2026 · M. H. Tariq</div>
+        <div style="font-size:0.68rem;color:var(--text3);margin-top:0.5rem;">ClinQC Pro v6.1.0 · Build Dec 2026 · M. H. Tariq</div>
         <div style="font-size:0.68rem;color:var(--text3);">Developed by Muhammad Haseeb Tariq</div>
         <div style="font-size:0.65rem;color:var(--text3);margin-top:0.25rem;">© 2026</div>
       </div>
@@ -6083,7 +6141,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
               <div style="font-family:var(--syne);font-size:1.45rem;font-weight:800;color:#fff;line-height:1.15;margin-bottom:0.3rem;">
                 ClinQC Pro — <span style="color: var(--focus);">Help & Documentation</span>
               </div>
-              <div style="font-size:0.72rem;color:rgba(148,163,184,0.85);font-family:var(--mono);">30 modules · Westgard + 4 detection methods · ISO 15189:2022 · v6.0.0</div>
+              <div style="font-size:0.72rem;color:rgba(148,163,184,0.85);font-family:var(--mono);">30 modules · Westgard + 4 detection methods · ISO 15189:2022 · v6.1.0</div>
             </div>
             <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;flex-shrink:0;">
               <button class="btn btn-sm" onclick="startHelpTTS()" style="background:rgba(14,165,233,0.12);color:var(--sky);border:1px solid rgba(14,165,233,0.28);font-size:0.67rem;">
@@ -9609,7 +9667,7 @@ function exportData(format) {
       doc.setFontSize(10);
       doc.setTextColor(100);
       
-      let reportTitle = "Clinical Record v6.0.0";
+      let reportTitle = "Clinical Record v6.1.0";
       if (activeView === 'view-alerts') reportTitle = "Active Alert Log";
       if (activeView === 'view-audit') reportTitle = "Resolution & Audit Log";
       if (activeView === 'view-analytes') reportTitle = "Analyte Calibration Library";
@@ -11216,6 +11274,7 @@ var NAV_META = {
   help:         { title:'How to Use ClinQC Pro', bc:'ClinQC › Help › User Guide' },
   wiki:         { title:'ClinQC Pro — Help & Documentation', bc:'ClinQC › Help & Documentation' },
   eqas:         { title:'EQAS / Proficiency Testing', bc:'ClinQC › Validate › EQAS & PT' },
+  astqc:        { title:'AST Quality Control', bc:'ClinQC › Validate › AST QC' },
   methodcomp:   { title:'Method Comparison & Bias Analysis', bc:'ClinQC › Validate › Method Comparison' },
   simulation:   { title:'Power Analysis & QC Simulation', bc:'ClinQC › Simulate › Power Analysis' },
   interlabcomp: { title:'Inter-Laboratory Comparison', bc:'ClinQC › Validate › Inter-Lab Compare' },
@@ -11256,6 +11315,7 @@ var CMDK_ITEMS = [
   { view:'qcfreq',       icon:'<i data-lucide="timer"></i>',           cat:'Analyse',   kw:'qc frequency advisor risk' },
   { view:'troubleshoot', icon:'<i data-lucide="wrench"></i>',          cat:'Analyse',   kw:'troubleshoot pre-analytical' },
   { view:'eqas',         icon:'<i data-lucide="trophy"></i>',          cat:'Validate',  kw:'eqas pt proficiency testing' },
+  { view:'astqc',        icon:'<i data-lucide="target"></i>',          cat:'Validate',  kw:'ast qc antimicrobial susceptibility reference strain atcc zone disk amr' },
   { view:'methodcomp',   icon:'<i data-lucide="ruler"></i>',           cat:'Validate',  kw:'method comparison deming bland altman bias' },
   { view:'benchmark',    icon:'<i data-lucide="medal"></i>',           cat:'Validate',  kw:'benchmarking method auc' },
   { view:'interlabcomp', icon:'<i data-lucide="globe"></i>',           cat:'Validate',  kw:'inter-lab compare peer benchmarking' },
@@ -11698,6 +11758,7 @@ function nav(view) {
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
   if (view === 'eqas') renderEQASHistory();
+  if (view === 'astqc') astqcInit();
   if (view === 'methodcomp') { /* charts initialise lazily on run */ }
   if (view === 'simulation') { /* Monte Carlo runs on demand */ }
   if (view === 'validation') { setTimeout(function(){ renderValidationROC(); }, 80); }
@@ -24008,7 +24069,7 @@ function exportManuscriptPackage() {
     '',
     'Statistical & Analytical Methods',
     '---------------------------------',
-    'Quality control data were managed and analysed using ClinQC Pro (v6.0.0), an offline',
+    'Quality control data were managed and analysed using ClinQC Pro (v6.1.0), an offline',
     'laboratory quality management application implementing ISO 15189:2022 and CLSI',
     'C24-Ed4 frameworks.',
     '',
@@ -24063,7 +24124,7 @@ function exportManuscriptPackage() {
     '8. Parvin CA. Assessing the impact of the frequency of QC events on the quality of results. Clin Chem. 2008;54(7):1168-77.',
     '9. Page ES. Continuous inspection schemes. Biometrika. 1954;41:100-115.',
     '',
-    'Generated by ClinQC Pro v6.0.0',
+    'Generated by ClinQC Pro v6.1.0',
   ]);
 
   var blob = new Blob([methods.join('\n')], {type:'text/plain'});
@@ -25893,6 +25954,92 @@ if ('serviceWorker' in navigator) {
     .then(() => console.log('ClinQC Pro service worker registered'))
     .catch(error => console.log('Service worker error:', error));
 }
+
+/* ===== AST Quality Control module (v6.1.0) ===== */
+var ASTQC_REF = {
+  'E. coli ATCC 25922': { 'Ampicillin 10 µg':[16,22], 'Ceftriaxone 30 µg':[29,35], 'Ciprofloxacin 5 µg':[29,38], 'Gentamicin 10 µg':[19,26], 'Meropenem 10 µg':[28,35], 'Trimethoprim-sulfamethoxazole 25 µg':[23,29] },
+  'S. aureus ATCC 25923': { 'Cefoxitin 30 µg':[23,29], 'Ciprofloxacin 5 µg':[22,30], 'Gentamicin 10 µg':[19,27], 'Erythromycin 15 µg':[22,30], 'Clindamycin 2 µg':[24,30], 'Trimethoprim-sulfamethoxazole 25 µg':[24,32] },
+  'P. aeruginosa ATCC 27853': { 'Ceftazidime 30 µg':[22,29], 'Meropenem 10 µg':[27,33], 'Ciprofloxacin 5 µg':[25,33], 'Gentamicin 10 µg':[16,21] }
+};
+var ASTQC_KEY = 'clinqc_astqc_v1';
+function astqcLoad(){ try{ var o=JSON.parse(localStorage.getItem(ASTQC_KEY)||'null'); if(o&&o.results&&o.ranges) return o; }catch(e){} return {results:[],ranges:{}}; }
+function astqcStore(o){ try{ localStorage.setItem(ASTQC_KEY, JSON.stringify(o)); }catch(e){} }
+function astqcInit(){
+  var s=document.getElementById('astqc-strain'); if(!s) return;
+  if(!s.options.length){ Object.keys(ASTQC_REF).forEach(function(k){ var o=document.createElement('option'); o.value=o.textContent=k; s.appendChild(o); }); astqcFillDrugs(); }
+  var d=document.getElementById('astqc-date'); if(d && !d.value) d.value=new Date().toISOString().slice(0,10);
+  astqcRender();
+}
+function astqcFillDrugs(){
+  var st=document.getElementById('astqc-strain').value, d=document.getElementById('astqc-drug'); d.innerHTML='';
+  Object.keys(ASTQC_REF[st]).forEach(function(k){ var o=document.createElement('option'); o.value=o.textContent=k; d.appendChild(o); });
+  astqcFillRange();
+}
+function astqcId(){ return document.getElementById('astqc-strain').value+'|'+document.getElementById('astqc-drug').value; }
+function astqcRange(){
+  var st=document.getElementById('astqc-strain').value, dr=document.getElementById('astqc-drug').value, o=astqcLoad(), r=o.ranges[astqcId()]||ASTQC_REF[st][dr];
+  return r;
+}
+function astqcFillRange(){ var r=astqcRange(); document.getElementById('astqc-min').value=r[0]; document.getElementById('astqc-max').value=r[1]; astqcRender(); }
+function astqcSaveRange(){
+  var a=parseFloat(document.getElementById('astqc-min').value), b=parseFloat(document.getElementById('astqc-max').value);
+  if(!(a>=0&&b>a)) return; var o=astqcLoad(); o.ranges[astqcId()]=[a,b]; astqcStore(o); astqcRender();
+}
+function astqcAdd(){
+  var msg=document.getElementById('astqc-msg'), z=parseFloat(document.getElementById('astqc-zone').value);
+  if(!(z>=0&&z<=60)){ msg.textContent='Enter a zone diameter between 0 and 60 mm.'; return; }
+  var r=astqcRange(), o=astqcLoad();
+  o.results.push({id:astqcId(), date:document.getElementById('astqc-date').value||new Date().toISOString().slice(0,10), zone:z, min:r[0], max:r[1], note:document.getElementById('astqc-note').value||''});
+  astqcStore(o); document.getElementById('astqc-zone').value=''; msg.textContent=(z<r[0]||z>r[1])?'Saved. This result is OUT of range.':'Saved. Within range.'; astqcRender();
+}
+function astqcSeries(){ var id=astqcId(); return astqcLoad().results.filter(function(x){return x.id===id;}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;}); }
+function astqcEval(ser){
+  var r=astqcRange(), last30=ser.slice(-30), last20=ser.slice(-20);
+  var out=function(a){return a.filter(function(x){return x.zone<r[0]||x.zone>r[1];}).length;};
+  var mid=(r[0]+r[1])/2, run=0, side=0, best=0;
+  ser.forEach(function(x){ var sd=x.zone>mid?1:x.zone<mid?-1:0; if(sd!==0&&sd===side) run++; else run=(sd===0?0:1); side=sd; });
+  var tailRun=0, tSide=0; for(var i=ser.length-1;i>=0;i--){ var sd=ser[i].zone>mid?1:ser[i].zone<mid?-1:0; if(sd===0) break; if(tSide===0) tSide=sd; if(sd!==tSide) break; tailRun++; }
+  var lastOut = ser.length && (ser[ser.length-1].zone<r[0]||ser[ser.length-1].zone>r[1]);
+  return {n:ser.length, out30:out(last30), n30:last30.length, out20:out(last20), n20:last20.length, drift:tailRun>=7, tailRun:tailRun, lastOut:!!lastOut, range:r};
+}
+function astqcRender(){
+  var box=document.getElementById('astqc-status'); if(!box) return;
+  var ser=astqcSeries(), e=astqcEval(ser), h='';
+  if(!ser.length){ box.innerHTML='No results yet for this strain and disk.'; document.getElementById('astqc-chart').innerHTML=''; return; }
+  var bad=e.lastOut||e.out30>3||e.out20>1||e.drift;
+  h+='<div style="font-weight:800;color:'+(bad?'var(--rose)':'var(--emerald)')+';margin-bottom:0.3rem;">'+(bad?'ACTION NEEDED':'IN CONTROL')+'</div>';
+  h+='Results recorded: '+e.n+'. Range '+e.range[0]+'–'+e.range[1]+' mm.<br>';
+  h+='Latest result: '+(e.lastOut?'<strong style="color:var(--rose)">out of range</strong>':'within range')+'.<br>';
+  h+='Out of range in last '+e.n30+' (max 30): '+e.out30+(e.out30>3?' <strong style="color:var(--rose)">(more than 3)</strong>':'')+'.<br>';
+  h+='Out of range in last '+e.n20+' (max 20): '+e.out20+(e.out20>1?' <strong style="color:var(--rose)">(more than 1)</strong>':'')+'.<br>';
+  h+='Drift check: '+(e.drift?'<strong style="color:var(--rose)">'+e.tailRun+' in a row on one side of the midpoint</strong>':'no sign of a shift')+'.';
+  box.innerHTML=h; astqcChart(ser.slice(-30), e.range);
+}
+function astqcChart(ser, r){
+  var W=640,H=240,L=40,R=10,T=10,B=28, n=ser.length;
+  var lo=Math.min(r[0]-4, Math.min.apply(null,ser.map(function(x){return x.zone;}))-2), hi=Math.max(r[1]+4, Math.max.apply(null,ser.map(function(x){return x.zone;}))+2);
+  var X=function(i){return L+(n<2?(W-L-R)/2:i*(W-L-R)/(n-1));}, Y=function(v){return T+(hi-v)*(H-T-B)/(hi-lo);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;max-width:720px;" xmlns="http://www.w3.org/2000/svg">';
+  s+='<rect x="'+L+'" y="'+Y(r[1])+'" width="'+(W-L-R)+'" height="'+(Y(r[0])-Y(r[1]))+'" fill="rgba(16,185,129,0.15)"/>';
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y((r[0]+r[1])/2)+'" y2="'+Y((r[0]+r[1])/2)+'" stroke="#10b981" stroke-dasharray="5 4"/>';
+  for(var v=Math.ceil(lo);v<=hi;v+=Math.max(1,Math.round((hi-lo)/6))){ s+='<text x="'+(L-6)+'" y="'+(Y(v)+3)+'" text-anchor="end" font-size="10" fill="currentColor">'+v+'</text><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" opacity="0.08"/>'; }
+  var pts=ser.map(function(x,i){return X(i)+','+Y(x.zone);}).join(' ');
+  s+='<polyline points="'+pts+'" fill="none" stroke="#0ea5e9" stroke-width="1.5"/>';
+  ser.forEach(function(x,i){ var o=x.zone<r[0]||x.zone>r[1]; s+='<circle cx="'+X(i)+'" cy="'+Y(x.zone)+'" r="4" fill="'+(o?'#e11d48':'#0ea5e9')+'"><title>'+x.date+': '+x.zone+' mm'+(o?' (out of range)':'')+'</title></circle>'; });
+  s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="currentColor">Result number (oldest to newest)</text>';
+  s+='<text x="10" y="'+(T+4)+'" font-size="10" fill="currentColor">mm</text></svg>';
+  document.getElementById('astqc-chart').innerHTML=s;
+}
+function astqcExport(){
+  var o=astqcLoad(), rows=['strain_and_disk,date,zone_mm,range_min,range_max,in_range,note'];
+  o.results.forEach(function(x){ rows.push(['"'+x.id.replace('|',' / ')+'"',x.date,x.zone,x.min,x.max,(x.zone>=x.min&&x.zone<=x.max)?'yes':'no','"'+(x.note||'').replace(/"/g,'""')+'"'].join(',')); });
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})); a.download='clinqc_ast_qc.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+function astqcClear(){
+  if(!confirm('Delete all saved results for this strain and disk?')) return;
+  var o=astqcLoad(), id=astqcId(); o.results=o.results.filter(function(x){return x.id!==id;}); astqcStore(o); astqcRender();
+}
+
 </script>
 <script src="clinqc-bridge.js"></script>
 </body>
