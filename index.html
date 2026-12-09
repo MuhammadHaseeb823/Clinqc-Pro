@@ -13080,7 +13080,9 @@ function selectForEntry(id) {
   nav('entry');
   setTimeout(function() {
     var sel = document.getElementById('entry-analyte');
-    sel.value = id;
+    var an = null;
+    for (var k = 0; k < DB.analytes.length; k++) { if (DB.analytes[k].id === id) { an = DB.analytes[k]; break; } }
+    sel.value = an ? an.name : id;
     updateEntryForm();
     var draftBanner = document.getElementById('draft-banner-entry');
     if (draftBanner) draftBanner.remove();
