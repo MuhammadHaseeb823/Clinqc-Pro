@@ -36,13 +36,23 @@
     });
   }
   function loadState() {
-    var email = "guest@clinqc.pro";
-    try { var s = JSON.parse(localStorage.getItem("clinqc_active_session") || "null"); if (s && s.email) email = s.email; } catch (e) { /* keep guest */ }
-    var key = "clinqc_db_" + email;
-    return readIDB(key).then(function (db) {
-      if (db) return db;
-      try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
-    });
+    /* The app stores its data under "clinqc_db_" + currentUser.email. The default user of this build has NO email, so the key is
+       literally "clinqc_db_undefined"; accounts with an email use that email. Try each key the app could have used; the first one holding analytes is used. */
+    var keys = [], email = null;
+    try { var s = JSON.parse(localStorage.getItem("clinqc_active_session") || "null"); if (s && s.email) email = s.email; } catch (e) { /* no session */ }
+    if (email) keys.push("clinqc_db_" + email);
+    keys.push("clinqc_db_undefined", "clinqc_db_guest@clinqc.pro");
+    function tryKey(i) {
+      if (i >= keys.length) return Promise.resolve(null);
+      var key = keys[i];
+      return readIDB(key).then(function (db) {
+        if (db && Array.isArray(db.analytes) && db.analytes.length) return db;
+        var ls = null; try { ls = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { /* ignore */ }
+        if (ls && Array.isArray(ls.analytes) && ls.analytes.length) return ls;
+        return tryKey(i + 1);
+      });
+    }
+    return tryKey(0);
   }
   function when(r) {
     var s = String(r.date || "").trim(), t = String(r.time || "").trim(), d = null, m;
