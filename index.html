@@ -43,12 +43,12 @@
   --sky:          #0ea5e9;     /* reserved for links/focus only */
   --amber:        #f59e0b;
   --rose:         #f43f5e;
-  --violet:       #8b5cf6;     /* DEPRECATED — do not use as accent */
+  --violet:       #7c3aed;     /* DEPRECATED — do not use as accent */
 
   /* text */
   --text:         #0f172a;
   --text2:        #475569;
-  --text3:        #94a3b8;
+  --text3:        #64748b;
 
   /* compat */
   --bg1:          #f1f5f9;
@@ -3430,7 +3430,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
           <div class="card-hd">
             <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
               <span class="card-title">Levey-Jennings Monitor (Westgard)</span>
-              <select class="inp sel" id="dash-chart-analyte" onchange="syncFilters('dash')" style="width:auto;padding:0.3rem 1.5rem 0.3rem 0.75rem;font-size:0.75rem;height:auto;">
+              <select class="inp sel" id="dash-chart-analyte" aria-label="Analyte for the chart" onchange="syncFilters('dash')" style="width:auto;padding:0.3rem 1.5rem 0.3rem 0.75rem;font-size:0.75rem;height:auto;">
                 <option value="">— Choose Analyte —</option>
               </select>
               <input type="hidden" id="dash-chart-level" value="L1">
@@ -3439,7 +3439,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
                 <button id="dash-lvl-l2" onclick="setDashLevel('L2')" style="padding:0.22rem 0.7rem;border:none;background:var(--bg);color:var(--text2);font-size:0.65rem;font-weight:600;cursor:pointer;">L2</button>
                 <button id="dash-lvl-l3" onclick="setDashLevel('L3')" style="padding:0.22rem 0.7rem;border:none;background:var(--bg);color:var(--text2);font-size:0.65rem;font-weight:600;cursor:pointer;">L3</button>
               </div>
-              <select class="inp sel" id="dash-chart-time" onchange="syncFilters('dash')" style="width:auto;padding:0.3rem 1.5rem 0.3rem 0.75rem;font-size:0.75rem;height:auto;">
+              <select class="inp sel" id="dash-chart-time" aria-label="Time range for the chart" onchange="syncFilters('dash')" style="width:auto;padding:0.3rem 1.5rem 0.3rem 0.75rem;font-size:0.75rem;height:auto;">
                 <option value="all" selected>All History</option>
                 <option value="today">Today</option>
                 <option value="1week">1 Week</option>
